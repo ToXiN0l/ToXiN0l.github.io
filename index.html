@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Resume | Data Scientist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6a5af9;
+            --secondary: #d66efd;
+            --accent: #ff6b8b;
+            --dark: #2a2a4a;
+            --light: #f8f9ff;
+            --card-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .anime-character {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .anime-character::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--light);
+            clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+        }
+
+        .anime-character::after {
+            content: "DS";
+            position: absolute;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 2px 2px 0 var(--light);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 3px 3px 0 var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--light);
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h2 i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        .skill-bar {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .skill-level {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 5px;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--primary);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .kaggle-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #20BEFF, #1F6FEB);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 5px 5px 5px 0;
+            box-shadow: 0 3px 10px rgba(31, 111, 235, 0.3);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            padding: 10px 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-item i {
+            margin-right: 10px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float-around 15s linear infinite;
+        }
+
+        @keyframes float-around {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, 50px) rotate(90deg); }
+            50% { transform: translate(40px, 0) rotate(180deg); }
+            75% { transform: translate(20px, -50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .anime-character {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="width: 80px; height: 80px; top: 10%; left: 5%; animation-delay: 0s;"></div>
+        <div class="floating-element" style="width: 60px; height: 60px; top: 70%; left: 80%; animation-delay: -5s;"></div>
+        <div class="floating-element" style="width: 100px; height: 100px; top: 40%; left: 90%; animation-delay: -10s;"></div>
+        <div class="floating-element" style="width: 50px; height: 50px; top: 80%; left: 10%; animation-delay: -7s;"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="anime-character"></div>
+            <h1>Gaschenko Matvey</h1>
+            <p class="tagline">Data Scientist & Machine Learning Engineer</p>
+        </header>
+
+        <main>
+            <div class="resume-grid">
+                <div class="card">
+                    <h2><i class="fas fa-user"></i> About Me</h2>
+                    <p>Студент первого курса Высшей школы экономики программы прикладной анализ данных и искусственный интеллект. Из достижений, которые помогли сюда поступить выделю призерства олимпиады "Ломоносов" и "Физтех" по профилю математика. Имею многолетний опыт участия в олимпиадах по математике и информатике.
+                        Имею опыт в работе с машинным обучением и анализом данных: окончил курс Яндекс специализации "Машинное обучение", принмал участие в олимпиаде "DANO", а также в хакатоне "Цифровой прорыв". Также имею опыт в промышленной разработке, так как окончил Яндекс Лицей (2 года обучения).
+                    </p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>gashenkomot@mail.ru</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+7 915 579-14-22</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Saint-Petersburg, Russia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-star"></i> Achievements</h2>
+                    <div class="kaggle-badge">Олимпиадник</div>
+                    <div class="kaggle-badge">Усидчивый</div>
+                    <div class="kaggle-badge">Готовый к критике</div>
+                    <div class="kaggle-badge">Командная разработка</div>
+                    
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>2 смены в IT-лагерях</li>
+                        <li>Прохождения Сириус-курсов</li>
+                        <li>Опыт в командной работе над крупным проектом (База данных "KION")</li>
+                        <li>Волонтерство, менторство</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-code"></i> Technical Skills</h2>
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Python</span>
+                            <span>89%</span>
+                        </div>
+                        <div class="skill-level">
+                            <div class="skill-progress" data-width="89"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>C++</span>
+                            <span>73%</span>
+                        </div>
+                        <div class="skill-level">
+                            <div class="skill-progress" data-width="73"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Machine Learning</span>
+                            <span>30%</span>
+                        </div>
+                        <div class="skill-level">
+                            <div class="skill-progress" data-width="30"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Deep Learning</span>
+                            <span>25%</span>
+                        </div>
+                        <div class="skill-level">
+                            <div class="skill-progress" data-width="25"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>SQL</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="skill-level">
+                            <div class="skill-progress" data-width="60"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Data Visualization</span>
+                            <span>47%</span>
+                        </div>
+                        <div class="skill-level">
+                            <div class="skill-progress" data-width="47"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">2025 - Present</div>
+                            <h3>Высшая школа экономики</h3>
+                            <p>I курс программы "Прикладной анализ данных и искусственный интеллект"</p>
+                            <p>Изучение математических основ, навыков разработки, языков программирования</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2023 - 2025</div>
+                            <h3>Академическая гимназия</h3>
+                            <p>10-11 класс</p>
+                            <p>Большой скачок уровень знаний за это время. Успешный олимпиадный опыт, новые знакомтсва, проживание в интернате. Прохождение курсов для саморазвития</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2014 - 2023</div>
+                            <h3>Лицей №32 в родном городе</h3>
+                            <p>1-9 класс</p>
+                            <p>Знакомство с олимпиадами, мотивация на поступление в другой город. 2 математические смены в Сириусе. Получение базовых навыков для выживания в большом мире</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+                    <h3>Recommendation System</h3>
+                    <p>Исследование базы данных онлайн-сервиса "KION" для рекомендации контента пользователям</p>
+                    
+                    <h3 style="margin-top: 15px;">Telegram bot</h3>
+                    <p>Создание телеграм бота для анонимизации данных</p>
+                    
+                    <h3 style="margin-top: 15px;">Game</h3>
+                    <p>Создание игры-кликера на PyGame в ходе прохождения Яндекс Лицея</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2025 Gaschenko Matvey | Resume</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animate skill bars on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            skillBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                setTimeout(() => {
+                    bar.style.width = width + '%';
+                }, 300);
+            });
+            
+            // Add floating elements dynamically
+            const floatingContainer = document.querySelector('.floating-elements');
+            for (let i = 0; i < 8; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                const size = Math.random() * 60 + 30;
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * -20}s`;
+                floatingContainer.appendChild(element);
+            }
+        });
+    </script>
+</body>
+</html>
